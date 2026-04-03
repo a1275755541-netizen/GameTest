@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>手游测试信息汇总 — 2026年4月3日</title>
+  <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-light: #818cf8;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --tag-blue: #dbeafe;
+      --tag-blue-text: #1d4ed8;
+      --tag-green: #dcfce7;
+      --tag-green-text: #166534;
+      --tag-orange: #ffedd5;
+      --tag-orange-text: #9a3412;
+      --tag-purple: #f3e8ff;
+      --tag-purple-text: #6b21a8;
+      --tag-red: #fee2e2;
+      --tag-red-text: #991b1b;
+      --tag-teal: #ccfbf1;
+      --tag-teal-text: #0f766e;
+      --tag-yellow: #fef9c3;
+      --tag-yellow-text: #713f12;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "PingFang SC","Microsoft YaHei",sans-serif; background: var(--bg); color: var(--text); }
+
+    header {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      color: #fff;
+      padding: 32px 40px 24px;
+    }
+    header h1 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+    header p { font-size: 14px; opacity: .85; }
+    .stats-bar {
+      display: flex; gap: 24px; flex-wrap: wrap;
+      background: #fff; border-bottom: 1px solid var(--border);
+      padding: 12px 40px;
+    }
+    .stat { display: flex; flex-direction: column; align-items: center; min-width: 80px; }
+    .stat .num { font-size: 22px; font-weight: 700; color: var(--primary); }
+    .stat .label { font-size: 12px; color: var(--muted); }
+
+    main { padding: 28px 40px 60px; max-width: 1400px; margin: 0 auto; }
+
+    .section { margin-bottom: 40px; }
+    .section-header {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 16px;
+      background: var(--card);
+      border-left: 4px solid var(--primary);
+      border-radius: 4px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,.06);
+    }
+    .section-header .icon { font-size: 20px; }
+    .section-header h2 { font-size: 17px; font-weight: 700; }
+    .section-header .count {
+      margin-left: auto;
+      background: var(--primary-light); color: #fff;
+      font-size: 12px; font-weight: 600;
+      padding: 2px 10px; border-radius: 12px;
+    }
+
+    table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.08); font-size: 13.5px; }
+    thead tr { background: #f1f5f9; }
+    th { padding: 10px 14px; text-align: left; font-weight: 600; color: var(--muted); white-space: nowrap; }
+    td { padding: 10px 14px; border-top: 1px solid var(--border); vertical-align: top; line-height: 1.5; }
+    tr:hover td { background: #f8fafc; }
+
+    .badge {
+      display: inline-block; padding: 2px 9px; border-radius: 20px;
+      font-size: 11.5px; font-weight: 600; white-space: nowrap;
+    }
+    .badge-blue    { background: var(--tag-blue);   color: var(--tag-blue-text); }
+    .badge-green   { background: var(--tag-green);  color: var(--tag-green-text); }
+    .badge-orange  { background: var(--tag-orange); color: var(--tag-orange-text); }
+    .badge-purple  { background: var(--tag-purple); color: var(--tag-purple-text); }
+    .badge-red     { background: var(--tag-red);    color: var(--tag-red-text); }
+    .badge-teal    { background: var(--tag-teal);   color: var(--tag-teal-text); }
+    .badge-yellow  { background: var(--tag-yellow); color: var(--tag-yellow-text); }
+
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .note {
+      background: #fffbeb; border: 1px solid #fde68a;
+      border-radius: 6px; padding: 12px 16px;
+      font-size: 12.5px; color: #78350f;
+      margin-top: 20px;
+    }
+    .note strong { font-weight: 700; }
+
+    .platform-tag {
+      display: inline-block; margin: 1px 2px;
+      padding: 1px 7px; border-radius: 10px;
+      font-size: 11px; font-weight: 500;
+      background: #e0e7ff; color: #3730a3;
+    }
+
+    .hot { color: #ef4444; font-weight: 700; }
+
+    footer {
+      text-align: center; padding: 16px;
+      font-size: 12px; color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    @media(max-width:768px){
+      main,header,.stats-bar{ padding-left:16px; padding-right:16px; }
+      table { font-size: 12px; }
+      th,td { padding: 8px 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>📱 手游测试信息日报</h1>
+  <p>数据收集时间：2026年4月3日（星期五）&nbsp;|&nbsp;覆盖渠道：TapTap · 好游快爆 · 九游/豌豆荚哔哔 · 4399 · 17173 · 87G · 今日头条/抖音 · B站游戏中心 · 华为/小米/OPPO/vivo应用商店 · 苹果TestFlight · 微信小程序</p>
+</header>
+
+<div class="stats-bar">
+  <div class="stat"><span class="num">44</span><span class="label">今日TapTap游戏</span></div>
+  <div class="stat"><span class="num">18</span><span class="label">本周开测款数</span></div>
+  <div class="stat"><span class="num">16</span><span class="label">限量/内测中</span></div>
+  <div class="stat"><span class="num">8</span><span class="label">本周公测/上线</span></div>
+  <div class="stat"><span class="num">12</span><span class="label">涵盖渠道平台</span></div>
+</div>
+
+<main>
+
+  <!-- ======= TapTap ======= -->
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">🟢</span>
+      <h2>TapTap 测试专区</h2>
+      <span class="count">今日 44 款 · 重点列举</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>游戏名称</th>
+          <th>类型</th>
+          <th>测试状态</th>
+          <th>开始时间</th>
+          <th>TapTap评分</th>
+          <th>测试页链接</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong class="hot">王者荣耀世界</strong></td>
+          <td>开放世界 MMORPG</td>
+          <td><span class="badge badge-green">4月10日公测</span></td>
+          <td>4月10日</td>
+          <td>9.1</td>
+          <td><a href="https://www.taptap.cn/app/744415" target="_blank">→ 前往预约</a></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong class="hot">星布谷地</strong></td>
+          <td>二次元 生活模拟</td>
+          <td><span class="badge badge-orange">限量删档测试</span></td>
+          <td>4月21日（招募中）</td>
+          <td>9.5</td>
+          <td><a href="https://www.taptap.cn/app/250614" target="_blank">→ 前往预约</a></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>七界梦谭</strong></td>
+          <td>开放世界 国风 RPG</td>
+          <td><span class="badge badge-orange">测试招募</span></td>
+          <td>4月3日 10:00</td>
+          <td>9.3</td>
+          <td><a href="https://www.taptap.cn/upcoming" target="_blank">→ 前往查看</a></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong>月相计划</strong></td>
+          <td>策略 割草 自走棋</td>
+          <td><span class="badge badge-orange">限量测试</span></td>
+          <td>4月8日 10:00</td>
+          <td>9.2</td>
+          <td><a href="https://www.taptap.cn/upcoming" target="_blank">→ 前往查看</a></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><strong>异环</strong></td>
+          <td>开放世界 都市 RPG</td>
+          <td><span class="badge badge-blue">4月23日首发</span></td>
+          <td>4月23日</td>
+          <td>9.0</td>
+          <td><a href="https://www.taptap.cn/upcoming" target="_blank">→ 前往预约</a></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><strong>亿万光年</strong></td>
+          <td>战争 星战 科幻策略</td>
+          <td><span class="badge badge-blue">4月8日首发</span></td>
+          <td>4月7日预下载 / 4月8日首发</td>
+          <td>8.9</td>
+          <td><a href="https://www.taptap.cn/upcoming" target="_blank">→ 前往预约</a></td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><strong>小花仙：拉贝尔之约</strong></td>
+          <td>女性向 治愈 养成</td>
+          <td><span class="badge badge-blue">4月3日首发</span></td>
+          <td>4月3日 10:00</td>
+          <td>8.9</td>
+          <td><a href="https://www.taptap.cn/upcoming" target="_blank">→ 前往下载</a></td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><strong>黎明之前</strong></td>
+          <td>角色扮演 冒险 模拟</td>
+          <td><span class="badge badge-blue">4月4日首发</span></td>
+          <td>4月4日 00:00</td>
+          <td>8.1</td>
+          <td><a href="https://www.taptap.cn/upcoming" target="_blank">→ 前往预约</a></td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td><strong>怪物猎人：旅人</strong></td>
+          <td>动作 ARPG（卡普空正版授权）</td>
+          <td><span class="badge badge-orange">启程测试招募</span></td>
+          <td>4月2日已开启招募</td>
+          <td>7.3</td>
+          <td><a href="https://www.taptap.cn/app/243984" target="_blank">→ 前往预约</a></td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td><strong>归环</strong></td>
+          <td>时间循环开放世界 二游</td>
+          <td><span class="badge badge-orange">首测（一周目测试）</span></td>
+          <td>3月30日已开启</td>
+          <td>9.1</td>
+          <td><a href="https://www.taptap.cn/upcoming" target="_blank">→ 前往查看</a></td>
+        </tr>
+        <tr>
+          <td>11</td>
+          <td><strong>蓝色星原：旅谣</strong></td>
+          <td>开放世界 多平台 角色扮演</td>
+          <td><span class="badge badge-orange">PC端恒序内测</span></td>
+          <td>4月3日</td>
+          <td>9.0</td>
+          <td><a href="https://www.taptap.cn/upcoming" target="_blank">→ 前往查看</a></td>
+        </tr>
+        <tr>
+          <td>12</td>
+          <td><strong>铁路时代</strong></td>
+          <td>模拟经营</td>
+          <td><span class="badge badge-blue">首发</span></td>
+          <td>4月3日 10:00</td>
+          <td>7.5</td>
+          <td><a href="https://www.taptap.cn/app-calendar" target="_blank">→ 前往下载</a></td>
+        </tr>
+        <tr>
+          <td colspan="7" style="text-align:center; color:var(--muted); font-size:12px; padding:8px;">
+            ⚠ TapTap 今日（4月3日）共有 44 款游戏，上表仅列重点游戏，<a href="https://www.taptap.cn/app-calendar" target="_blank">点击查看全部</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ======= 17173 测试时间表 ======= -->
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">📋</span>
+      <h2>17173 新游测试时间表（手游板块）</h2>
+      <span class="count">近期开测 8 款</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>游戏名称</th>
+          <th>测试类型</th>
+          <th>开测时间</th>
+          <th>类型</th>
+          <th>发行商</th>
+          <th>链接</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>蓝色星原：旅谣</strong></td>
+          <td><span class="badge badge-orange">内测</span></td>
+          <td>2026/04/03</td>
+          <td>开放世界 RPG 多平台</td>
+          <td>蛮啾网络</td>
+          <td><a href="https://www.17173.com/d/ceshibiao/index.html" target="_blank">→ 详情</a></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>小花仙：拉贝尔之约</strong></td>
+          <td><span class="badge badge-blue">公测</span></td>
+          <td>2026/04/03</td>
+          <td>女性向 养成 模拟经营</td>
+          <td>上海淘米网络</td>
+          <td><a href="https://www.17173.com/d/ceshibiao/index.html" target="_blank">→ 详情</a></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>幻想少女公会</strong></td>
+          <td><span class="badge badge-blue">公测</span></td>
+          <td>2026/04/02</td>
+          <td>收集 养成 像素</td>
+          <td>凉屋游戏</td>
+          <td><a href="https://www.17173.com/d/ceshibiao/index.html" target="_blank">→ 详情</a></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong>梦幻新诛仙：轻享</strong></td>
+          <td><span class="badge badge-orange">安卓限量删档测试</span></td>
+          <td>2026/04/02</td>
+          <td>回合制 仙侠</td>
+          <td>完美世界</td>
+          <td><a href="https://www.17173.com/d/ceshibiao/index.html" target="_blank">→ 详情</a></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><strong>暗区突围</strong></td>
+          <td><span class="badge badge-teal">新版本更新</span></td>
+          <td>2026/04/02</td>
+          <td>高画质 动作 TPS</td>
+          <td>腾讯游戏</td>
+          <td><a href="https://www.17173.com/d/ceshibiao/index.html" target="_blank">→ 详情</a></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><strong>暗区突围：无限</strong></td>
+          <td><span class="badge badge-teal">新版本更新</span></td>
+          <td>2026/04/02</td>
+          <td>射击 FPS</td>
+          <td>腾讯游戏</td>
+          <td><a href="https://www.17173.com/d/ceshibiao/index.html" target="_blank">→ 详情</a></td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><strong>三国杀武将觉醒</strong></td>
+          <td><span class="badge badge-blue">全平台公测</span></td>
+          <td>2026/04/01</td>
+          <td>卡牌</td>
+          <td>三国杀大宝工作室</td>
+          <td><a href="https://www.17173.com/d/ceshibiao/index.html" target="_blank">→ 详情</a></td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><strong>王者荣耀</strong></td>
+          <td><span class="badge badge-teal">新版本更新</span></td>
+          <td>2026/04/01</td>
+          <td>MOBA 角色扮演</td>
+          <td>腾讯游戏</td>
+          <td><a href="https://www.17173.com/d/ceshibiao/index.html" target="_blank">→ 详情</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ======= 87G + 翅叔 ======= -->
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">📅</span>
+      <h2>87G / 翅叔 开测表（本周–4月上旬）</h2>
+      <span class="count">10 款</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>游戏名称</th>
+          <th>测试类型</th>
+          <th>开测时间</th>
+          <th>游戏类型</th>
+          <th>链接</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>君临</strong></td>
+          <td><span class="badge badge-green">不删档内测</span></td>
+          <td>4月3日 09:00</td>
+          <td>角色扮演</td>
+          <td><a href="https://www.87g.com/youxi/209623.html" target="_blank">→ 下载/专区</a></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>热血西游</strong></td>
+          <td><span class="badge badge-blue">公测</span></td>
+          <td>4月4日</td>
+          <td>棋牌 卡牌</td>
+          <td><a href="https://www.87g.com/youxi/181476.html" target="_blank">→ 下载/专区</a></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>英雄之路</strong></td>
+          <td><span class="badge badge-blue">公测</span></td>
+          <td>4月4日</td>
+          <td>模拟经营</td>
+          <td><a href="https://www.87g.com/youxi/206921.html" target="_blank">→ 下载/专区</a></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong>亿万光年</strong></td>
+          <td><span class="badge badge-green">不删档内测</span></td>
+          <td>4月8日 10:00</td>
+          <td>策略 太空</td>
+          <td><a href="https://www.87g.com/youxi/172488.html" target="_blank">→ 下载/专区</a></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><strong>肖邦大冒险</strong></td>
+          <td><span class="badge badge-orange">删档内测</span></td>
+          <td>4月8日 10:00</td>
+          <td>策略 塔防</td>
+          <td><a href="https://www.87g.com/youxi/195439.html" target="_blank">→ 下载/专区</a></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><strong>铁血战神</strong></td>
+          <td><span class="badge badge-blue">公测</span></td>
+          <td>4月8日</td>
+          <td>角色扮演</td>
+          <td><a href="https://www.87g.com/youxi/208148.html" target="_blank">→ 下载/专区</a></td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><strong>小鱼传奇</strong></td>
+          <td><span class="badge badge-orange">删档内测</span></td>
+          <td>4月9日 10:00</td>
+          <td>策略 塔防</td>
+          <td><a href="https://www.87g.com/youxi/188903.html" target="_blank">→ 下载/专区</a></td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td><strong>遮天世界</strong></td>
+          <td><span class="badge badge-orange">限量测试</span></td>
+          <td>4月8日</td>
+          <td>策略 卡牌</td>
+          <td><a href="https://www.chishu2018.com/csb/" target="_blank">→ 查看</a></td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td><strong>闪之轨迹：北方战役</strong></td>
+          <td><span class="badge badge-orange">限量测试</span></td>
+          <td>4月9日</td>
+          <td>策略 回合</td>
+          <td><a href="https://www.chishu2018.com/csb/" target="_blank">→ 查看</a></td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td><strong>苍蓝前线</strong></td>
+          <td><span class="badge badge-teal">新区</span></td>
+          <td>4月8日</td>
+          <td>策略 海战</td>
+          <td><a href="https://www.chishu2018.com/csb/" target="_blank">→ 查看</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ======= 好游快爆 ======= -->
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">🔥</span>
+      <h2>好游快爆（3839.com）</h2>
+      <span class="count">同步最新内测</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>游戏名称</th>
+          <th>测试类型</th>
+          <th>时间</th>
+          <th>参与方式</th>
+          <th>链接</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>王者荣耀世界</strong></td>
+          <td><span class="badge badge-green">公测预约</span></td>
+          <td>4月10日</td>
+          <td>好游快爆APP内预约</td>
+          <td><a href="https://m.3839.com/" target="_blank">→ 好游快爆官网</a></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>蓝色星原：旅谣</strong></td>
+          <td><span class="badge badge-orange">内测抢先体验</span></td>
+          <td>4月3日起</td>
+          <td>好游快爆APP申请内测</td>
+          <td><a href="https://m.3839.com/" target="_blank">→ 好游快爆官网</a></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>星布谷地</strong></td>
+          <td><span class="badge badge-orange">限量测试</span></td>
+          <td>4月21日</td>
+          <td>好游快爆APP申请</td>
+          <td><a href="https://m.3839.com/" target="_blank">→ 好游快爆官网</a></td>
+        </tr>
+        <tr>
+          <td colspan="6" style="color:var(--muted);font-size:12px;text-align:center;padding:8px;">
+            ℹ 好游快爆平台测试游戏与各渠道同步，完整列表请前往 <a href="https://m.3839.com/" target="_blank">好游快爆 APP</a> 搜索
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ======= 九游 / 豌豆荚哔哔 ======= -->
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">🎮</span>
+      <h2>九游（9game.cn）/ 豌豆荚哔哔内测平台</h2>
+      <span class="count">5 款</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>游戏名称</th>
+          <th>测试类型</th>
+          <th>测试时间</th>
+          <th>游戏类型</th>
+          <th>链接</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>小鱼传奇</strong></td>
+          <td><span class="badge badge-orange">即将测试</span></td>
+          <td>4月9日</td>
+          <td>角色扮演</td>
+          <td><a href="https://www.9game.cn/xyqdb/" target="_blank">→ 九游期待榜</a></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>打工吧小精灵</strong></td>
+          <td><span class="badge badge-orange">即将测试</span></td>
+          <td>待定</td>
+          <td>冒险</td>
+          <td><a href="https://www.9game.cn/xyqdb/" target="_blank">→ 九游期待榜</a></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>百战天虫</strong></td>
+          <td><span class="badge badge-blue">4月23日上线</span></td>
+          <td>4月23日</td>
+          <td>策略</td>
+          <td><a href="https://www.9game.cn/xyqdb/" target="_blank">→ 九游期待榜</a></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong>大剑传奇</strong></td>
+          <td><span class="badge badge-orange">删档内测</span></td>
+          <td>进行中</td>
+          <td>角色扮演</td>
+          <td><a href="https://bibi.9game.cn/" target="_blank">→ 豌豆荚哔哔</a></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><strong>倚天屠龙</strong></td>
+          <td><span class="badge badge-orange">即将测试</span></td>
+          <td>待定</td>
+          <td>休闲</td>
+          <td><a href="https://bibi.9game.cn/" target="_blank">→ 豌豆荚哔哔</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ======= 4399 ======= -->
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">4️⃣</span>
+      <h2>4399 渠道</h2>
+      <span class="count">同步三方测试</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>游戏名称</th>
+          <th>测试类型</th>
+          <th>时间</th>
+          <th>参与方式</th>
+          <th>链接</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>星布谷地</strong></td>
+          <td><span class="badge badge-orange">限量测试招募</span></td>
+          <td>4月21日</td>
+          <td>4399游戏页填写问卷</td>
+          <td><a href="https://www.4399.com/pcgame/topic/50657322.html" target="_blank">→ 测试招募页</a></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>小花仙：拉贝尔之约</strong></td>
+          <td><span class="badge badge-blue">公测上线</span></td>
+          <td>4月3日</td>
+          <td>直接下载</td>
+          <td><a href="https://www.4399.com/" target="_blank">→ 4399游戏</a></td>
+        </tr>
+        <tr>
+          <td colspan="6" style="color:var(--muted);font-size:12px;text-align:center;padding:8px;">
+            ℹ 4399渠道主要以H5小游戏和联运手游为主，大型手游测试页面较少，请前往 <a href="https://www.4399.com/" target="_blank">4399官网</a> 查看最新活动
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ======= 今日头条/抖音 买量测试 ======= -->
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">🎯</span>
+      <h2>今日头条 / 抖音 买量测试（信息流广告投放游戏）</h2>
+      <span class="count">热门买量产品</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>游戏名称</th>
+          <th>测试/推广类型</th>
+          <th>游戏类型</th>
+          <th>特点</th>
+          <th>了解更多</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>王者荣耀世界</strong></td>
+          <td><span class="badge badge-red">重度买量冲量</span></td>
+          <td>开放世界 MMORPG</td>
+          <td>腾讯大作，头条/抖音多素材投放</td>
+          <td><a href="https://www.douyin.com/search/2026%E5%B9%B44%E6%9C%88%E5%85%AC%E6%B5%8B%E6%B8%B8%E6%88%8F" target="_blank">→ 抖音搜索</a></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>异环</strong></td>
+          <td><span class="badge badge-red">买量预热</span></td>
+          <td>开放世界 都市 RPG</td>
+          <td>二次元题材，抖音视频内测广告</td>
+          <td><a href="https://www.douyin.com/search/2026%E5%B9%B44%E6%9C%88%E5%85%AC%E6%B5%8B%E6%B8%B8%E6%88%8F" target="_blank">→ 抖音搜索</a></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>传奇/仙侠类手游</strong></td>
+          <td><span class="badge badge-red">高频买量</span></td>
+          <td>传奇 MMORPG 买量类</td>
+          <td>37手游、三七互娱等，头条/抖音投放量最高类目</td>
+          <td><a href="https://www.douyin.com/" target="_blank">→ 抖音搜索</a></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong>微信/抖音小游戏（各类SLG、休闲）</strong></td>
+          <td><span class="badge badge-yellow">小游戏买量测试</span></td>
+          <td>SLG 策略 / 休闲消除</td>
+          <td>抖音小游戏买量日耗接近1.5亿，测试+正式投放并行</td>
+          <td><a href="https://www.douyin.com/" target="_blank">→ 抖音搜索</a></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note">
+      <strong>说明：</strong>今日头条/抖音的"买量测试"指游戏在正式上线前通过信息流广告进行用户获取测试，并非公开测试招募。具体测试中游戏因广告素材更换频繁，请直接在抖音搜索对应游戏名了解投放动态。
+    </div>
+  </div>
+
+  <!-- ======= B站游戏中心 ======= -->
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">📺</span>
+      <h2>B站游戏中心（biligame.com）</h2>
+      <span class="count">预约 / 测试游戏</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>游戏名称</th>
+          <th>测试类型</th>
+          <th>测试时间</th>
+          <th>游戏类型</th>
+          <th>链接</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>星布谷地</strong></td>
+          <td><span class="badge badge-orange">限量删档测试</span></td>
+          <td>4月21日（星旅测试招募中）</td>
+          <td>二次元 生活模拟</td>
+          <td><a href="https://www.biligame.com/" target="_blank">→ B站游戏中心</a></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>原神</strong></td>
+          <td><span class="badge badge-teal">新版本 5.x</span></td>
+          <td>常驻运营</td>
+          <td>开放世界 二次元</td>
+          <td><a href="https://www.biligame.com/" target="_blank">→ B站游戏中心</a></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>归环</strong></td>
+          <td><span class="badge badge-orange">首测招募</span></td>
+          <td>3月30日已开启</td>
+          <td>时间循环 开放世界 二游</td>
+          <td><a href="https://www.biligame.com/" target="_blank">→ B站游戏中心</a></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong>蓝色星原：旅谣</strong></td>
+          <td><span class="badge badge-orange">PC端内测</span></td>
+          <td>4月3日</td>
+          <td>开放世界 RPG</td>
+          <td><a href="https://www.biligame.com/" target="_blank">→ B站游戏中心</a></td>
+        </tr>
+        <tr>
+          <td colspan="6" style="color:var(--muted);font-size:12px;text-align:center;padding:8px;">
+            ℹ B站游戏中心完整测试预约列表请访问 <a href="https://www.biligame.com/" target="_blank">biligame.com</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ======= 华为/小米/OPPO/vivo 应用商店 ======= -->
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">📱</span>
+      <h2>华为 / 小米 / OPPO / vivo 应用商店</h2>
+      <span class="count">各厂商渠道新游</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>游戏名称</th>
+          <th>测试/上线类型</th>
+          <th>时间</th>
+          <th>支持渠道</th>
+          <th>链接</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong class="hot">王者荣耀世界</strong></td>
+          <td><span class="badge badge-green">全渠道公测</span></td>
+          <td>4月10日（移动端紧随PC）</td>
+          <td>
+            <span class="platform-tag">华为</span>
+            <span class="platform-tag">小米</span>
+            <span class="platform-tag">OPPO</span>
+            <span class="platform-tag">vivo</span>
+            <span class="platform-tag">iOS</span>
+          </td>
+          <td><a href="https://world.qq.com/web202603/index.html" target="_blank">→ 官网</a></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>小花仙：拉贝尔之约</strong></td>
+          <td><span class="badge badge-blue">公测上线</span></td>
+          <td>4月3日</td>
+          <td>
+            <span class="platform-tag">全安卓渠道</span>
+            <span class="platform-tag">iOS</span>
+          </td>
+          <td><a href="https://appgallery.huawei.com/" target="_blank">→ 华为应用市场</a></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>三国杀武将觉醒</strong></td>
+          <td><span class="badge badge-blue">全平台公测</span></td>
+          <td>4月1日</td>
+          <td>
+            <span class="platform-tag">华为</span>
+            <span class="platform-tag">小米</span>
+            <span class="platform-tag">OPPO</span>
+            <span class="platform-tag">vivo</span>
+          </td>
+          <td><a href="https://appgallery.huawei.com/" target="_blank">→ 华为应用市场</a></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong>幻想少女公会</strong></td>
+          <td><span class="badge badge-blue">全平台公测</span></td>
+          <td>4月2日</td>
+          <td>
+            <span class="platform-tag">全安卓渠道</span>
+            <span class="platform-tag">iOS</span>
+          </td>
+          <td><a href="https://appgallery.huawei.com/" target="_blank">→ 华为应用市场</a></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><strong>亿万光年</strong></td>
+          <td><span class="badge badge-green">不删档内测</span></td>
+          <td>4月8日</td>
+          <td>
+            <span class="platform-tag">华为</span>
+            <span class="platform-tag">小米</span>
+            <span class="platform-tag">全安卓</span>
+          </td>
+          <td><a href="https://game.xiaomi.com/" target="_blank">→ 小米游戏中心</a></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><strong>火炬之光：无限 SS12</strong></td>
+          <td><span class="badge badge-teal">新赛季开启</span></td>
+          <td>4月17日</td>
+          <td>
+            <span class="platform-tag">华为</span>
+            <span class="platform-tag">小米</span>
+            <span class="platform-tag">OPPO</span>
+            <span class="platform-tag">vivo</span>
+            <span class="platform-tag">iOS</span>
+          </td>
+          <td><a href="https://torchlight.xd.cn/" target="_blank">→ 官网</a></td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td><strong>梦幻西游：轻享服</strong></td>
+          <td><span class="badge badge-blue">4月8日正式上线</span></td>
+          <td>4月8日</td>
+          <td>
+            <span class="platform-tag">华为</span>
+            <span class="platform-tag">OPPO</span>
+            <span class="platform-tag">vivo</span>
+            <span class="platform-tag">小米</span>
+          </td>
+          <td><a href="https://game.oppomobile.com/" target="_blank">→ OPPO游戏中心</a></td>
+        </tr>
+        <tr>
+          <td colspan="6" style="color:var(--muted);font-size:12px;text-align:center;padding:8px;">
+            ℹ 各厂商渠道通常与官方同步测试，独家渠道测试较少。请分别访问：
+            <a href="https://appgallery.huawei.com/" target="_blank">华为</a> ·
+            <a href="https://game.xiaomi.com/" target="_blank">小米</a> ·
+            <a href="https://game.oppomobile.com/" target="_blank">OPPO</a> ·
+            <a href="https://h5.appstore.vivo.com.cn/" target="_blank">vivo</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ======= 苹果 TestFlight ======= -->
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">🍎</span>
+      <h2>苹果 TestFlight 测试</h2>
+      <span class="count">iOS 专属内测</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>游戏名称</th>
+          <th>测试类型</th>
+          <th>测试时间</th>
+          <th>特点</th>
+          <th>链接</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong class="hot">王者荣耀世界</strong></td>
+          <td><span class="badge badge-green">iOS预约/公测</span></td>
+          <td>4月（随PC公测同步）</td>
+          <td>已在App Store开启iOS预约</td>
+          <td><a href="https://world.qq.com/web202603/index.html" target="_blank">→ 官网预约</a></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>星布谷地</strong></td>
+          <td><span class="badge badge-orange">TestFlight 内测</span></td>
+          <td>4月21日</td>
+          <td>限量删档测试，支持iOS三端</td>
+          <td><a href="https://planet.mihoyo.com/" target="_blank">→ 米哈游官网</a></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>怪物猎人：旅人</strong></td>
+          <td><span class="badge badge-orange">启程测试（TestFlight）</span></td>
+          <td>4月2日起开启招募</td>
+          <td>腾讯天美 × 卡普空，iOS限号测试</td>
+          <td><a href="https://www.taptap.cn/app/243984" target="_blank">→ TapTap报名</a></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong>亿万光年</strong></td>
+          <td><span class="badge badge-green">不删档内测</span></td>
+          <td>4月8日</td>
+          <td>iOS/安卓同步</td>
+          <td><a href="https://www.taptap.cn/upcoming" target="_blank">→ TapTap预约</a></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><strong>蓝色星原：旅谣</strong></td>
+          <td><span class="badge badge-orange">iOS内测</span></td>
+          <td>4月（跟进中）</td>
+          <td>多平台同步，iOS端测试进行中</td>
+          <td><a href="https://www.taptap.cn/upcoming" target="_blank">→ TapTap查看</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ======= 豌豆荚哔哔 ======= -->
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">🫛</span>
+      <h2>豌豆荚哔哔（bibi.9game.cn）专业内测平台</h2>
+      <span class="count">开发者测试渠道</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>游戏名称</th>
+          <th>测试类型</th>
+          <th>参与方式</th>
+          <th>链接</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>大剑传奇</strong></td>
+          <td><span class="badge badge-orange">删档内测</span></td>
+          <td>豌豆荚哔哔APP内加入玩家群参与内测任务</td>
+          <td><a href="https://bibi.9game.cn/" target="_blank">→ 哔哔平台</a></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>各独立开发者新游</strong></td>
+          <td><span class="badge badge-yellow">限号/云内测</span></td>
+          <td>豌豆荚哔哔APP搜索，支持问卷申请/云内测</td>
+          <td><a href="https://bibi.9game.cn/help" target="_blank">→ 哔哔帮助</a></td>
+        </tr>
+        <tr>
+          <td colspan="5" style="color:var(--muted);font-size:12px;text-align:center;padding:8px;">
+            ℹ 豌豆荚哔哔是专业开发者测试工具平台，提供限号测试、问卷招募、云内测等服务，完整测试列表需在 APP 内查看
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ======= 微信小程序 ======= -->
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">💬</span>
+      <h2>微信小程序游戏测试</h2>
+      <span class="count">小游戏测试动态</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>游戏名称/类型</th>
+          <th>测试类型</th>
+          <th>特点</th>
+          <th>规模参考</th>
+          <th>了解更多</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>SLG策略类小游戏</strong></td>
+          <td><span class="badge badge-red">投放测试（买量）</span></td>
+          <td>微信小游戏在投游戏数超2.1万款，SLG品类为主</td>
+          <td>Q3日耗近1.5亿</td>
+          <td><a href="https://weixin.qq.com/" target="_blank">→ 微信小程序搜索</a></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>休闲消除类小游戏</strong></td>
+          <td><span class="badge badge-yellow">开放测试</span></td>
+          <td>三七点点互动等厂商主导，ARPU持续提升</td>
+          <td>—</td>
+          <td><a href="https://weixin.qq.com/" target="_blank">→ 微信小程序搜索</a></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>放置挂机类小游戏</strong></td>
+          <td><span class="badge badge-yellow">测试期投放</span></td>
+          <td>微信/抖音小游戏双平台主力类目，测试期即大规模投放</td>
+          <td>—</td>
+          <td><a href="https://weixin.qq.com/" target="_blank">→ 微信小程序搜索</a></td>
+        </tr>
+        <tr>
+          <td colspan="6" style="color:var(--muted);font-size:12px;text-align:center;padding:8px;">
+            ℹ 微信小程序游戏无统一的"测试招募"页，测试阶段通过广告投放引流，测试 + 正式运营并行，建议在微信内搜索具体游戏名
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ======= 4月重点测试日程总览 ======= -->
+  <div class="section">
+    <div class="section-header">
+      <span class="icon">🗓️</span>
+      <h2>2026年4月重点测试日程总览</h2>
+      <span class="count">关键节点</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>日期</th>
+          <th>游戏名称</th>
+          <th>测试类型</th>
+          <th>主要平台/渠道</th>
+          <th>链接</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>4月1日</td>
+          <td>三国杀武将觉醒</td>
+          <td><span class="badge badge-blue">全平台公测</span></td>
+          <td>全渠道</td>
+          <td><a href="https://www.17173.com/d/ceshibiao/index.html" target="_blank">→</a></td>
+        </tr>
+        <tr>
+          <td>4月2日</td>
+          <td>幻想少女公会</td>
+          <td><span class="badge badge-blue">全平台公测</span></td>
+          <td>全渠道</td>
+          <td><a href="https://www.17173.com/d/ceshibiao/index.html" target="_blank">→</a></td>
+        </tr>
+        <tr>
+          <td>4月2日</td>
+          <td>怪物猎人：旅人</td>
+          <td><span class="badge badge-orange">启程测试招募开启</span></td>
+          <td>TapTap · 苹果TestFlight · 华为</td>
+          <td><a href="https://www.taptap.cn/app/243984" target="_blank">→</a></td>
+        </tr>
+        <tr style="background:#fef9c3;">
+          <td><strong>4月3日（今日）</strong></td>
+          <td><strong>蓝色星原：旅谣 / 小花仙 / 七界梦谭 / 铁路时代</strong></td>
+          <td><span class="badge badge-orange">内测/首发/测试招募</span></td>
+          <td>TapTap · 17173 · 全安卓渠道</td>
+          <td><a href="https://www.taptap.cn/app-calendar" target="_blank">→</a></td>
+        </tr>
+        <tr>
+          <td>4月4日</td>
+          <td>黎明之前</td>
+          <td><span class="badge badge-blue">首发上线</span></td>
+          <td>TapTap · 全安卓</td>
+          <td><a href="https://www.taptap.cn/upcoming" target="_blank">→</a></td>
+        </tr>
+        <tr>
+          <td>4月8日</td>
+          <td>亿万光年 / 月相计划 / 梦幻西游轻享 / 肖邦大冒险</td>
+          <td><span class="badge badge-orange">首发/不删档内测/限量测试</span></td>
+          <td>TapTap · 87G · 全渠道</td>
+          <td><a href="https://www.taptap.cn/upcoming" target="_blank">→</a></td>
+        </tr>
+        <tr style="background:#fef3c7;">
+          <td><strong>4月10日</strong></td>
+          <td><strong class="hot">王者荣耀世界 PC端公测</strong></td>
+          <td><span class="badge badge-green">全面公测（PC先行）</span></td>
+          <td>腾讯官网 · TapTap · 全渠道</td>
+          <td><a href="https://world.qq.com/web202603/index.html" target="_blank">→ 官网</a></td>
+        </tr>
+        <tr>
+          <td>4月17日</td>
+          <td>火炬之光：无限 SS12</td>
+          <td><span class="badge badge-teal">新赛季开启</span></td>
+          <td>TapTap · 全渠道</td>
+          <td><a href="https://torchlight.xd.cn/" target="_blank">→ 官网</a></td>
+        </tr>
+        <tr style="background:#f0fdf4;">
+          <td><strong>4月21日</strong></td>
+          <td><strong class="hot">星布谷地 星旅测试</strong></td>
+          <td><span class="badge badge-orange">限量删档测试（招募中）</span></td>
+          <td>TapTap · B站 · iOS · 米哈游官网</td>
+          <td><a href="https://planet.mihoyo.com/" target="_blank">→ 官网</a></td>
+        </tr>
+        <tr>
+          <td>4月23日</td>
+          <td>异环 / 百战天虫</td>
+          <td><span class="badge badge-blue">首发上线</span></td>
+          <td>TapTap · 九游 · 全渠道</td>
+          <td><a href="https://www.taptap.cn/upcoming" target="_blank">→</a></td>
+        </tr>
+        <tr>
+          <td>4月29日</td>
+          <td>七界梦谭（代号界）</td>
+          <td><span class="badge badge-orange">限量测试</span></td>
+          <td>TapTap · 全安卓</td>
+          <td><a href="https://www.chishu2018.com/csb/" target="_blank">→</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 数据来源 -->
+  <div class="note">
+    <strong>📌 数据来源说明：</strong>
+    本报告数据来源于 TapTap（taptap.cn）、17173新游测试时间表、87G手游网、翅叔游戏攻略站、好游快爆、九游、GameRes游资网、情报姬（QQ资讯）、米哈游官网、腾讯游戏官网等公开渠道，收集时间为 <strong>2026年4月3日 13:48</strong>。部分游戏测试时间可能存在变动，请以各游戏官方公告为准。各应用商店独家测试信息请分别前往对应平台查询。
+  </div>
+</main>
+
+<footer>
+  手游测试信息日报 · 自动收集生成 · 2026年4月3日 &nbsp;|&nbsp; 数据来源：TapTap / 17173 / 87G / 翅叔 / 好游快爆 / 九游 / 豌豆荚哔哔 / 华为 / 小米 / OPPO / vivo / 苹果 / B站 / 微信小程序
+</footer>
+
+</body>
+</html>
