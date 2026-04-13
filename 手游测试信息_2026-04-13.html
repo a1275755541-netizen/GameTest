@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>手游测试信息汇总 - 2026年4月13日</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: "PingFang SC", "Microsoft YaHei", Arial, sans-serif; background: #0f0f1a; color: #e8e8e8; }
+        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
+
+        /* Header */
+        .header { text-align: center; padding: 40px 20px; background: linear-gradient(135deg, #1a1a2e, #16213e); border-bottom: 2px solid #e94560; margin-bottom: 30px; }
+        .header h1 { font-size: 2.4em; color: #e94560; margin-bottom: 8px; }
+        .header .subtitle { color: #8a8aa3; font-size: 1.1em; }
+        .header .date-badge { display: inline-block; background: #e94560; color: #fff; padding: 6px 24px; border-radius: 20px; font-size: 1.2em; margin-top: 12px; }
+
+        /* Stats Row */
+        .stats-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 30px; }
+        .stat-card { flex: 1; min-width: 160px; background: #1a1a2e; border-radius: 12px; padding: 20px; text-align: center; border: 1px solid #2a2a4a; }
+        .stat-card .num { font-size: 2.4em; font-weight: 700; color: #e94560; }
+        .stat-card .label { color: #8a8aa3; font-size: 0.9em; margin-top: 4px; }
+
+        /* Channel Tabs */
+        .channel-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+        .channel-tab { padding: 8px 20px; border-radius: 8px; cursor: pointer; background: #1a1a2e; border: 1px solid #2a2a4a; color: #8a8aa3; font-size: 0.9em; transition: all 0.2s; }
+        .channel-tab:hover { background: #2a2a4a; color: #e8e8e8; }
+        .channel-tab.active { background: #e94560; color: #fff; border-color: #e94560; }
+
+        /* Section */
+        .channel-section { display: none; }
+        .channel-section.active { display: block; }
+
+        /* Summary Box */
+        .summary-box { background: #1a1a2e; border-radius: 12px; padding: 20px 24px; margin-bottom: 24px; border: 1px solid #2a2a4a; }
+        .summary-box h3 { color: #e94560; margin-bottom: 10px; font-size: 1.1em; }
+        .summary-box p, .summary-box li { color: #c0c0d0; line-height: 1.8; font-size: 0.95em; }
+
+        /* Tables */
+        .game-table { width: 100%; border-collapse: collapse; background: #1a1a2e; border-radius: 12px; overflow: hidden; margin-bottom: 24px; border: 1px solid #2a2a4a; }
+        .game-table th { background: #e94560; color: #fff; padding: 12px 16px; text-align: left; font-size: 0.9em; }
+        .game-table td { padding: 11px 16px; border-bottom: 1px solid #2a2a4a; font-size: 0.9em; color: #c0c0d0; }
+        .game-table tr:last-child td { border-bottom: none; }
+        .game-table tr:hover td { background: #222244; }
+        .game-table .game-name { color: #fff; font-weight: 600; }
+        .game-table .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 0.8em; }
+        .tag-red { background: #e94560; color: #fff; }
+        .tag-blue { background: #0f8ae2; color: #fff; }
+        .tag-green { background: #27ae60; color: #fff; }
+        .tag-purple { background: #8e44ad; color: #fff; }
+        .tag-orange { background: #e67e22; color: #fff; }
+        .tag-gray { background: #555; color: #fff; }
+        .link { color: #4fc3f7; text-decoration: none; }
+        .link:hover { text-decoration: underline; }
+
+        /* Highlight */
+        .highlight-row td { background: #1e1e3a !important; }
+
+        /* Footer */
+        .footer { text-align: center; padding: 24px; color: #555; font-size: 0.85em; border-top: 1px solid #2a2a4a; margin-top: 40px; }
+        .footer span { color: #e94560; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 1.6em; }
+            .game-table th, .game-table td { padding: 8px 10px; font-size: 0.85em; }
+            .stat-card .num { font-size: 1.8em; }
+        }
+
+        /* Tab Content Title */
+        .section-title { font-size: 1.1em; color: #e94560; margin: 20px 0 12px 0; padding-bottom: 6px; border-bottom: 1px solid #2a2a4a; }
+
+        /* No Data */
+        .no-data { text-align: center; padding: 40px; color: #555; font-size: 1em; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <h1>🎮 手游测试信息日报</h1>
+        <p class="subtitle">各渠道平台测试信息汇总 · 每日更新</p>
+        <span class="date-badge">📅 2026年4月13日（周一）</span>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="num">1</div>
+            <div class="label">今日正式开测</div>
+        </div>
+        <div class="stat-card">
+            <div class="num">4</div>
+            <div class="label">今日首发新游</div>
+        </div>
+        <div class="stat-card">
+            <div class="num">5+</div>
+            <div class="label">持续测试中</div>
+        </div>
+        <div class="stat-card">
+            <div class="num">11</div>
+            <div class="label">覆盖渠道平台</div>
+        </div>
+        <div class="stat-card">
+            <div class="num">20</div>
+            <div class="label">本周开测总数</div>
+        </div>
+    </div>
+
+    <!-- Channel Tabs -->
+    <div class="channel-tabs">
+        <div class="channel-tab active" onclick="showTab('all')">📊 总览</div>
+        <div class="channel-tab" onclick="showTab('taptap')">🏠 TapTap</div>
+        <div class="channel-tab" onclick="showTab('hykb')">🚀 好游快爆</div>
+        <div class="channel-tab" onclick="showTab('9game')">🎯 九游</div>
+        <div class="channel-tab" onclick="showTab('4399')">🎮 4399</div>
+        <div class="channel-tab" onclick="showTab('bilibili')">📺 B站游戏</div>
+        <div class="channel-tab" onclick="showTab('store')">📱 手机厂商</div>
+        <div class="channel-tab" onclick="showTab('testflight')">🍎 TestFlight</div>
+        <div class="channel-tab" onclick="showTab('minigame')">💬 微信小游戏</div>
+        <div class="channel-tab" onclick="showTab(' Toutiao')">📢 头条/抖音</div>
+        <div class="channel-tab" onclick="showTab('others')">📌 其他渠道</div>
+    </div>
+
+    <!-- ============ 总览 ============ -->
+    <div class="channel-section active" id="all">
+        <div class="summary-box">
+            <h3>📋 今日概况</h3>
+            <p>2026年4月13日，手游市场整体较为平静，无重磅首发/公测，但有1款重磅游戏（<strong style="color:#fff">《斗兽战场》</strong>）正式开启首测，TapTap今日共有<strong style="color:#fff">29款</strong>游戏在列（含持续测试）。<strong style="color:#fff">《古今2-风起蓬莱》</strong>资料片明日公测，今日开启预下载。重点关注：《斗兽战场》SLG废土首测、《愤怒的小鸟：经典归来》测试招募开启、《时空猎人·觉醒》测试招募中。</p>
+        </div>
+
+        <h2 class="section-title">🔥 今日重点测试/首发游戏</h2>
+        <table class="game-table">
+            <thead>
+                <tr>
+                    <th>游戏名称</th>
+                    <th>测试类型</th>
+                    <th>开始时间</th>
+                    <th>类型/题材</th>
+                    <th>主要渠道</th>
+                    <th>测试页链接</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="highlight-row">
+                    <td class="game-name">🔥 斗兽战场</td>
+                    <td><span class="tag tag-red">首测·删档</span></td>
+                    <td>04-13 10:00</td>
+                    <td>SLG / 废土末日</td>
+                    <td>九游/TapTap/好游快爆/应用宝</td>
+                    <td><a class="link" href="https://www.taptap.cn/app/730887" target="_blank">TapTap</a></td>
+                </tr>
+                <tr>
+                    <td class="game-name">🎯 愤怒的小鸟：经典归来</td>
+                    <td><span class="tag tag-blue">测试招募</span></td>
+                    <td>04-13 10:00</td>
+                    <td>休闲 / 物理益智</td>
+                    <td>TapTap</td>
+                    <td><a class="link" href="https://www.taptap.cn/app/593829" target="_blank">TapTap</a></td>
+                </tr>
+                <tr>
+                    <td class="game-name">⚔️ 时空猎人·觉醒</td>
+                    <td><span class="tag tag-blue">测试招募</span></td>
+                    <td>招募中</td>
+                    <td>动作 / 格斗</td>
+                    <td>TapTap</td>
+                    <td><a class="link" href="https://www.taptap.cn" target="_blank">TapTap</a></td>
+                </tr>
+                <tr>
+                    <td class="game-name">🎮 星界战士</td>
+                    <td><span class="tag tag-green">首发</span></td>
+                    <td>今日首发</td>
+                    <td>动作 / Roguelike</td>
+                    <td>TapTap</td>
+                    <td><a class="link" href="https://www.taptap.cn" target="_blank">TapTap</a></td>
+                </tr>
+                <tr>
+                    <td class="game-name">🧩 手机里的逃生密码</td>
+                    <td><span class="tag tag-green">首发</span></td>
+                    <td>今日首发</td>
+                    <td>知识问答 / TapTap制造</td>
+                    <td>TapTap</td>
+                    <td><a class="link" href="https://www.taptap.cn" target="_blank">TapTap</a></td>
+                </tr>
+                <tr>
+                    <td class="game-name">🧩 星月谜阵</td>
+                    <td><span class="tag tag-green">首发</span></td>
+                    <td>今日首发</td>
+                    <td>知识问答 / TapTap制造</td>
+                    <td>TapTap</td>
+                    <td><a class="link" href="https://www.taptap.cn" target="_blank">TapTap</a></td>
+                </tr>
+                <tr>
+                    <td class="game-name">🧩 滚个球</td>
+                    <td><span class="tag tag-green">首发</span></td>
+                    <td>今日首发</td>
+                    <td>TapTap制造</td>
+                    <td>TapTap</td>
+                    <td><a class="link" href="https://www.taptap.cn" target="_blank">TapTap</a></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 class="section-title">📅 持续进行中的测试（跨渠道）</h2>
+        <table class="game-table">
+            <thead>
+                <tr>
+                    <th>游戏名称</th>
+                    <th>测试阶段</th>
+                    <th>时间范围</th>
+                    <th>类型/题材</th>
+                    <th>主要渠道</th>
+                    <th>链接</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="game-name">🗡️ 伍六七：暗影交锋</td>
+                    <td><span class="tag tag-blue">测试招募</span></td>
+                    <td>04/09 - 04/19</td>
+                    <td>动作 / 国漫IP</td>
+                    <td>TapTap</td>
+                    <td><a class="link" href="https://www.taptap.cn" target="_blank">TapTap</a></td>
+                </tr>
+                <tr>
+                    <td class="game-name">🌲 雪松</td>
+                    <td><span class="tag tag-orange">不限量测试</span></td>
+                    <td>04/09 - 04/20</td>
+                    <td>角色扮演</td>
+                    <td>TapTap/好游快爆</td>
+                    <td><a class="link" href="https://www.taptap.cn" target="_blank">TapTap</a></td>
+                </tr>
+                <tr>
+                    <td class="game-name">🦌 怪物猎人：旅人</td>
+                    <td><span class="tag tag-blue">测试招募</span></td>
+                    <td>04/02 - 04/21</td>
+                    <td>动作 / 腾讯×卡普空</td>
+                    <td>TapTap/好游快爆/iOS</td>
+                    <td><a class="link" href="https://www.taptap.cn" target="_blank">TapTap</a></td>
+                </tr>
+                <tr>
+                    <td class="game-name">⭐ 蓝色星原：旅谣</td>
+                    <td><span class="tag tag-purple">恒序测试</span></td>
+                    <td>04/03起持续</td>
+                    <td>角色扮演 / 开放世界</td>
+                    <td>4399/TapTap/好游快爆</td>
+                    <td><a class="link" href="https://www.taptap.cn/app/593829" target="_blank">TapTap</a></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 class="section-title">📆 本周重点预告（4月13日-19日，共20款）</h2>
+        <table class="game-table">
+            <thead>
+                <tr>
+                    <th>日期</th>
+                    <th>游戏名称</th>
+                    <th>测试类型</th>
+                    <th>发行/研发商</th>
+                    <th>备注</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>04-13</td>
+                    <td class="game-name">🔥 斗兽战场</td>
+                    <td><span class="tag tag-red">首测·删档</span></td>
+                    <td>游虎网络</td>
+                    <td>SLG废土末日机甲，10:00开测</td>
+                </tr>
+                <tr>
+                    <td>04-13</td>
+                    <td class="game-name">🎮 愤怒的小鸟：经典归来</td>
+                    <td><span class="tag tag-blue">测试招募</span></td>
+                    <td>Rovio / 金山世游</td>
+                    <td>经典IP回归，国服独占捣蛋工坊</td>
+                </tr>
+                <tr>
+                    <td>04-14</td>
+                    <td class="game-name">📜 古今2-风起蓬莱</td>
+                    <td><span class="tag tag-green">资料片·公测</span></td>
+                    <td>灵羽科技</td>
+                    <td>预下载今日开启（4/13 10:00）</td>
+                </tr>
+                <tr>
+                    <td>04-16</td>
+                    <td class="game-name">🏯 三国：天下归心</td>
+                    <td><span class="tag tag-green">全平台公测</span></td>
+                    <td>恺英网络</td>
+                    <td>新国战SLG，快节奏设计</td>
+                </tr>
+                <tr>
+                    <td>04-17</td>
+                    <td class="game-name">⚔️ 神将世界</td>
+                    <td><span class="tag tag-orange">限量删档</span></td>
+                    <td>4399发行</td>
+                    <td>经典页游改编，三国横版动作</td>
+                </tr>
+                <tr>
+                    <td>04-21</td>
+                    <td class="game-name">⭐ 星布谷地</td>
+                    <td><span class="tag tag-purple">安卓首测</span></td>
+                    <td>米哈游</td>
+                    <td>米哈游新作，预约已开启</td>
+                </tr>
+                <tr>
+                    <td>04-23</td>
+                    <td class="game-name">🌆 异环</td>
+                    <td><span class="tag tag-green">公测</span></td>
+                    <td>完美世界Hotta</td>
+                    <td>超自然都市开放世界</td>
+                </tr>
+                <tr>
+                    <td>04-29</td>
+                    <td class="game-name">🗡️ 七界梦谭</td>
+                    <td><span class="tag tag-blue">山鬼吟测试</span></td>
+                    <td>飞光阁工作室</td>
+                    <td>近期开测</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ============ TapTap ============ -->
+    <div class="channel-section" id="taptap">
+        <div class="summary-box">
+            <h3>🏠 TapTap 今日概况</h3>
+            <p>TapTap游戏日历今日（4/13）共收录 <strong style="color:#fff">29款</strong> 游戏。含今日开测/首发、持续测试及预约中游戏。重点关注：《斗兽战场》首测定档今日10:00，《愤怒的小鸟：经典归来》测试招募开启，《时空猎人·觉醒》持续招募中。</p>
+            <p style="margin-top:8px;">📎 测试页：<a class="link" href="https://www.taptap.cn/app-calendar" target="_blank">https://www.taptap.cn/app-calendar</a></p>
+        </div>
+
+        <h2 class="section-title">🎮 今日开测/首发</h2>
+        <table class="game-table">
+            <thead>
+                <tr><th>游戏名称</th><th>类型</th><th>测试类型</th><th>时间</th><th>评分</th><th>链接</th></tr>
+            </thead>
+            <tbody>
+                <tr class="highlight-row">
+                    <td class="game-name">🔥 斗兽战场</td>
+                    <td>SLG/策略/废土</td>
+                    <td><span class="tag tag-red">首测·删档</span></td>
+                    <td>10:00</td>
+                    <td>—</td>
+                    <td><a class="link" href="https://www.taptap.cn/app/730887" target="_blank">进入 →</a></td>
+                </tr>
+                <tr>
+                    <td class="game-name">🎯 愤怒的小鸟：经典归来</td>
+                    <td>单机/物理/益智</td>
+                    <td><span class="tag tag-blue">测试招募</span></td>
+                    <td>10:00</td>
+                    <td>8.8</td>
+                    <td><a class="link" href="https://www.taptap.cn" target="_blank">进入 →</a></td>
+                </tr>
+                <tr>
+                    <td class="game-name">⚔️ 时空猎人·觉醒</td>
+                    <td>动作</td>
+                    <td><span class="tag tag-blue">测试招募</span></td>
+                    <td>—</td>
+                    <td>7.1</td>
+                    <td><a class="link" href="https://www.taptap.cn" target="_blank">进入 →</a></td>
+                </tr>
+                <tr>
+                    <td class="game-name">🎮 星界战士</td>
+                    <td>Steam移植/动作/Roguelike</td>
+                    <td><span class="tag tag-green">首发</span></td>
+                    <td>今日</td>
+                    <td>9.6</td>
+                    <td><a class="link" href="https://www.taptap.cn" target="_blank">进入 →</a></td>
+                </tr>
+                <tr>
+                    <td class="game-name">🧩 手机里的逃生密码</td>
+                    <td>TapTap制造/知识问答</td>
+                    <td><span class="tag tag-green">首发</span></td>
+                    <td>今日</td>
+                    <td>—</td>
+                    <td><a class="link" href="https://www.taptap.cn" target="_blank">进入 →</a></td>
+                </tr>
+                <tr>
+                    <td class="game-name">🧩 星月谜阵</td>
+                    <td>TapTap制造/知识问答</td>
+                    <td><span class="tag tag-green">首发</span></td>
+                    <td>今日</td>
+                    <td>—</td>
+                    <td><a class="link" href="https://www.taptap.cn" target="_blank">进入 →</a></td>
+                </tr>
+                <tr>
+                    <td class="game-name">🧩 滚个球</td>
+                    <td>TapTap制造</td>
+                    <td><span class="tag tag-green">首发</span></td>
+                    <td>今日</td>
+                    <td>—</td>
+                    <td><a class="link" href="https://www.taptap.cn" target="_blank">进入 →</a></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 class="section-title">🔄 持续测试中</h2>
+        <table class="game-table">
+            <thead>
+                <tr><th>游戏名称</th><th>测试类型</th><th>时间范围</th><th>类型</th><th>链接</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="game-name">🗡️ 伍六七：暗影交锋</td>
+                    <td><span class="tag tag-blue">测试招募</span></td>
+                    <td>04/09 - 04/19</td>
+                    <td>动作 / 国漫IP</td>
+                    <td><a class="link" href="https://www.taptap.cn" target="_blank">TapTap</a></td>
+                </tr>
+                <tr>
+                    <td class="game-name">🌲 雪松</td>
+                    <td><span class="tag tag-orange">不限量测试</span></td>
+                    <td>04/09 - 04/20</td>
+                    <td>角色扮演</td>
+                    <td><a class="link" href="https://www.taptap.cn" target="_blank">TapTap</a></td>
+                </tr>
+                <tr>
+                    <td class="game-name">🦌 怪物猎人：旅人</td>
+                    <td><span class="tag tag-blue">测试招募</span></td>
+                    <td>04/02 - 04/21</td>
+                    <td>动作 / 腾讯×卡普空</td>
+                    <td><a class="link" href="https://www.taptap.cn" target="_blank">TapTap</a></td>
+                </tr>
+                <tr>
+                    <td class="game-name">⭐ 蓝色星原：旅谣</td>
+                    <td><span class="tag tag-purple">恒序测试</span></td>
+                    <td>04/03起持续</td>
+                    <td>角色扮演 / 开放世界</td>
+                    <td><a class="link" href="https://www.taptap.cn/app/593829" target="_blank">进入 →</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ============ 好游快爆 ============ -->
+    <div class="channel-section" id="hykb">
+        <div class="summary-box">
+            <h3>🚀 好游快爆 今日概况</h3>
+            <p>好游快爆时间表显示今日（4/13）共有 <strong style="color:#fff">2款</strong> 游戏。核心为《斗兽战场》10:00删档测试（0点已开启预下载），以及休闲益智游戏《成语接龙猜汉字拼词语》10:00正式上线。</p>
+            <p style="margin-top:8px;">📎 测试页：<a class="link" href="https://m.3839.com/timeline.html" target="_blank">https://m.3839.com/timeline.html</a></p>
+        </div>
+
+        <h2 class="section-title">📅 04月13日 好游快爆测试/上线</h2>
+        <table class="game-table">
+            <thead>
+                <tr><th>游戏名称</th><th>测试类型</th><th>开始时间</th><th>类型</th><th>评分</th><th>状态</th></tr>
+            </thead>
+            <tbody>
+                <tr class="highlight-row">
+                    <td class="game-name">🔥 斗兽战场</td>
+                    <td><span class="tag tag-red">删档测试</span></td>
+                    <td>04-13 10:00</td>
+                    <td>SLG/策略/废土</td>
+                    <td>7.6</td>
+                    <td>0点预下载已开启</td>
+                </tr>
+                <tr>
+                    <td class="game-name">🧩 成语接龙猜汉字拼词语</td>
+                    <td><span class="tag tag-green">正式上线</span></td>
+                    <td>04-13 10:00</td>
+                    <td>休闲/解谜/烧脑</td>
+                    <td>—</td>
+                    <td>正式上线</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 class="section-title">📆 近期预告</h2>
+        <table class="game-table">
+            <thead>
+                <tr><th>日期</th><th>游戏名称</th><th>测试类型</th><th>类型</th><th>备注</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>04-14</td>
+                    <td class="game-name">📜 古今2-风起蓬莱</td>
+                    <td><span class="tag tag-green">公测</span></td>
+                    <td>国风武侠/DBG卡牌</td>
+                    <td>预下载今日开启（10:00）</td>
+                </tr>
+                <tr>
+                    <td>04-16</td>
+                    <td class="game-name">🏯 三国：天下归心</td>
+                    <td><span class="tag tag-green">全平台公测</span></td>
+                    <td>新国战SLG</td>
+                    <td>恺英网络自研自发</td>
+                </tr>
+                <tr>
+                    <td>04-17</td>
+                    <td class="game-name">⚔️ 神将世界</td>
+                    <td><span class="tag tag-orange">限量删档</span></td>
+                    <td>三国/横版动作</td>
+                    <td>4399发行</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ============ 九游 ============ -->
+    <div class="channel-section" id="9game">
+        <div class="summary-box">
+            <h3>🎯 九游（9game）今日概况</h3>
+            <p>九游开测表今日（4/13）无直接开测游戏，但有1款重磅预下载值得关注：<strong style="color:#fff">《古今2-风起蓬莱》</strong>资料片预下载今日10:00开启（4/14正式公测），九游提供独家礼包及预约抽奖活动。</p>
+            <p style="margin-top:8px;">📎 开测表：<a class="link" href="https://www.9game.cn/kc/" target="_blank">https://www.9game.cn/kc/</a></p>
+        </div>
+
+        <h2 class="section-title">📅 今日重要：预下载开启</h2>
+        <table class="game-table">
+            <thead>
+                <tr><th>游戏名称</th><th>预下载时间</th><th>公测时间</th><th>测试类型</th><th>类型</th><th>链接</th></tr>
+            </thead>
+            <tbody>
+                <tr class="highlight-row">
+                    <td class="game-name">📜 古今2-风起蓬莱</td>
+                    <td>04-13 10:00</td>
+                    <td>04-14 11:00</td>
+                    <td><span class="tag tag-green">资料片·公测</span></td>
+                    <td>国风武侠/DBG卡牌/Roguelike</td>
+                    <td><a class="link" href="https://www.9game.cn/gj2fqpl/" target="_blank">九游 →</a></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 class="section-title">📋 明日（04/14）九游开测预告</h2>
+        <table class="game-table">
+            <thead>
+                <tr><th>游戏名称</th><th>测试类型</th><th>开始时间</th><th>类型</th><th>备注</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="game-name">📜 古今2-风起蓬莱</td>
+                    <td><span class="tag tag-green">不删档内测</span></td>
+                    <td>04-14 09:00</td>
+                    <td>国风武侠/DBG卡牌</td>
+                    <td>九游提供首发礼包+抽奖</td>
+                </tr>
+                <tr>
+                    <td class="game-name">🎮 欢乐斗翻天（超变传奇）</td>
+                    <td><span class="tag tag-orange">不删档内测</span></td>
+                    <td>04-14 09:00</td>
+                    <td>角色扮演</td>
+                    <td>—</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 class="section-title">📌 斗兽战场 九游独家</h2>
+        <table class="game-table">
+            <thead>
+                <tr><th>游戏名称</th><th>测试类型</th><th>时间</th><th>渠道</th><th>链接</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="game-name">🔥 斗兽战场</td>
+                    <td><span class="tag tag-red">删档内测（首测）</span></td>
+                    <td>04-13 10:00</td>
+                    <td>九游/TapTap/好游快爆同步</td>
+                    <td><a class="link" href="https://www.9game.cn/doushouzhanchang/" target="_blank">九游 →</a></td>
+                </tr>
+            </tbody>
+        </table>
+        <p style="color:#555;margin-top:8px;font-size:0.85em;">* 九游提供测试充值返利：测试期间累计充值金额，公测时通过创建的角色返还。</p>
+    </div>
+
+    <!-- ============ 4399 ============ -->
+    <div class="channel-section" id="4399">
+        <div class="summary-box">
+            <h3>🎮 4399游戏盒 今日概况</h3>
+            <p>4399游戏盒今日（4/13）未公布独立测试游戏。<strong style="color:#fff">《蓝色星原：旅谣》</strong>恒序测试仍在持续中（4/3起）。本周重点：<strong style="color:#fff">《神将世界》</strong>将于4月17日开启4399独家限量删档测试（经典同名页游改编，三国题材横版动作游戏）。</p>
+            <p style="margin-top:8px;">📎 测试页：<a class="link" href="https://sj.qq.com/appdetail/com.m4399.gamecenter" target="_blank">4399游戏盒</a></p>
+        </div>
+
+        <h2 class="section-title">📅 今日 4399 测试游戏</h2>
+        <p class="no-data">今日暂无4399独立发布的测试游戏</p>
+
+        <h2 class="section-title">🔄 持续测试中</h2>
+        <table class="game-table">
+            <thead>
+                <tr><th>游戏名称</th><th>测试阶段</th><th>开始时间</th><th>类型</th><th>渠道备注</th><th>链接</th></tr>
+            </thead>
+            <tbody>
+                <tr class="highlight-row">
+                    <td class="game-name">⭐ 蓝色星原：旅谣</td>
+                    <td><span class="tag tag-purple">恒序测试</span></td>
+                    <td>04-03起</td>
+                    <td>角色扮演/开放世界</td>
+                    <td>4399/TapTap/好游快爆同步</td>
+                    <td><a class="link" href="https://www.taptap.cn/app/593829" target="_blank">TapTap</a></td>
+                </tr>
+                <tr>
+                    <td class="game-name">🔥 斗兽战场</td>
+                    <td><span class="tag tag-red">首测·删档</span></td>
+                    <td>04-13 10:00</td>
+                    <td>SLG/废土/策略</td>
+                    <td>4399同步开测</td>
+                    <td><a class="link" href="https://www.9game.cn/doushouzhanchang/" target="_blank">九游</a></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 class="section-title">📆 本周 4399 重点预告</h2>
+        <table class="game-table">
+            <thead>
+                <tr><th>日期</th><th>游戏名称</th><th>测试类型</th><th>类型</th><th>备注</th></tr>
+            </thead>
+            <tbody>
+                <tr class="highlight-row">
+                    <td>04-17</td>
+                    <td class="game-name">⚔️ 神将世界</td>
+                    <td><span class="tag tag-orange">限量删档测试</span></td>
+                    <td>三国/横版动作</td>
+                    <td>4399独家发行，经典页游改编</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ============ B站游戏 ============ -->
+    <div class="channel-section" id="bilibili">
+        <div class="summary-box">
+            <h3>📺 B站游戏中心 今日概况</h3>
+            <p>B站游戏开测表今日（4/13）无独立开测游戏。《异环》公测（4/23）预约持续进行中，可在B站游戏中心预约获取测试资格。17173今日显示"暂无游戏开测"。</p>
+            <p style="margin-top:8px;">📎 开测表：<a class="link" href="https://game.bilibili.com/platform/ranks/testing" target="_blank">https://game.bilibili.com/platform/ranks/testing</a></p>
+        </div>
+
+        <h2 class="section-title">📅 B站近期重要测试</h2>
+        <table class="game-table">
+            <thead>
+                <tr><th>游戏名称</th><th>测试类型</th><th>时间</th><th>类型</th><th>备注</th><th>链接</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="game-name">🌆 异环</td>
+                    <td><span class="tag tag-blue">测试招募</span></td>
+                    <td>公测 04-23</td>
+                    <td>超自然都市/开放世界</td>
+                    <td>B站独代，预约已开启</td>
+                    <td><a class="link" href="https://www.biligame.com/detail/?id=112060" target="_blank">B站 →</a></td>
+                </tr>
+                <tr>
+                    <td class="game-name">🦌 怪物猎人：旅人</td>
+                    <td><span class="tag tag-blue">测试招募</span></td>
+                    <td>04/02 - 04/21</td>
+                    <td>动作/腾讯×卡普空</td>
+                    <td>iOS/Android</td>
+                    <td><a class="link" href="https://www.taptap.cn" target="_blank">TapTap</a></td>
+                </tr>
+                <tr>
+                    <td class="game-name">⭐ 蓝色星原：旅谣</td>
+                    <td><span class="tag tag-purple">恒序测试</span></td>
+                    <td>04/03起持续</td>
+                    <td>角色扮演/开放世界</td>
+                    <td>可B站预约</td>
+                    <td><a class="link" href="https://www.taptap.cn/app/593829" target="_blank">TapTap</a></td>
+                </tr>
+            </tbody>
+        </table>
+        <p style="color:#555;margin-top:8px;font-size:0.85em;">* B站游戏中心开测表数据通过JavaScript动态加载，无法获取实时完整列表，建议访问B站APP或官网查看。</p>
+    </div>
+
+    <!-- ============ 手机厂商渠道 ============ -->
+    <div class="channel-section" id="store">
+        <div class="summary-box">
+            <h3>📱 华为/小米/OPPO/vivo 应用商店 今日概况</h3>
+            <p>四大手机厂商渠道（华为应用市场、小米游戏中心、OPPO游戏中心、vivo游戏中心）今日（4/13）均无独家测试信息发布。手机厂商渠道以<strong style="color:#fff">同步全渠道公测</strong>为主，偶有厂商独占活动（如小米独占《驯龙之旅》测试公告，4/10已结束）。</p>
+            <p style="margin-top:8px;">📌 重要提示：华为、小米、OPPO、vivo于2024年11月联合推出"统一链接平台"，开发者生成一个链接即可适配多家品牌应用市场。</p>
+        </div>
+
+        <h2 class="section-title">📋 今日同步情况</h2>
+        <table class="game-table">
+            <thead>
+                <tr><th>渠道</th><th>今日测试</th><th>备注</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>华为应用市场（AppGallery）</td>
+                    <td><span class="tag tag-gray">同步上架</span></td>
+                    <td>《斗兽战场》首测/《古今2-风起蓬莱》预下载，今日同步各渠道</td>
+                </tr>
+                <tr>
+                    <td>小米游戏中心</td>
+                    <td><span class="tag tag-gray">同步上架</span></td>
+                    <td>同上，无独家测试</td>
+                </tr>
+                <tr>
+                    <td>OPPO游戏中心</td>
+                    <td><span class="tag tag-gray">同步上架</span></td>
+                    <td>同上，无独家测试</td>
+                </tr>
+                <tr>
+                    <td>vivo游戏中心</td>
+                    <td><span class="tag tag-gray">同步上架</span></td>
+                    <td>同上，无独家测试</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 class="section-title">📆 近期各厂商同步重点</h2>
+        <table class="game-table">
+            <thead>
+                <tr><th>日期</th><th>游戏名称</th><th>类型</th><th>渠道</th><th>备注</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>04-13</td>
+                    <td class="game-name">🔥 斗兽战场</td>
+                    <td>SLG/废土</td>
+                    <td>全厂商渠道</td>
+                    <td>首测·删档</td>
+                </tr>
+                <tr>
+                    <td>04-14</td>
+                    <td class="game-name">📜 古今2-风起蓬莱</td>
+                    <td>DBG卡牌</td>
+                    <td>全厂商渠道</td>
+                    <td>资料片·公测</td>
+                </tr>
+                <tr>
+                    <td>04-16</td>
+                    <td class="game-name">🏯 三国：天下归心</td>
+                    <td>新国战SLG</td>
+                    <td>恺英全渠道</td>
+                    <td>全平台公测</td>
+                </tr>
+                <tr>
+                    <td>04-21</td>
+                    <td class="game-name">⭐ 星布谷地</td>
+                    <td>米哈游新作</td>
+                    <td>全厂商渠道</td>
+                    <td>安卓首测</td>
+                </tr>
+                <tr>
+                    <td>04-23</td>
+                    <td class="game-name">🌆 异环</td>
+                    <td>都市开放世界</td>
+                    <td>完美/B站独代</td>
+                    <td>公测</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ============ TestFlight ============ -->
+    <div class="channel-section" id="testflight">
+        <div class="summary-box">
+            <h3>🍎 苹果 TestFlight 今日概况</h3>
+            <p>苹果TestFlight平台无统一公开的"今日开测"列表页面，需通过开发者分享的邀请链接加入测试。今日可关注的iOS测试：<strong style="color:#fff">《怪物猎人：旅人》</strong>iOS端测试招募持续进行中（04/02-04/21）。</p>
+            <p style="margin-top:8px;">📎 TestFlight：<a class="link" href="https://apps.apple.com/cn/app/testflight/id899247664" target="_blank">App Store</a></p>
+        </div>
+
+        <h2 class="section-title">📋 今日可参与的iOS测试</h2>
+        <table class="game-table">
+            <thead>
+                <tr><th>游戏名称</th><th>测试类型</th><th>时间范围</th><th>类型</th><th>备注</th><th>链接</th></tr>
+            </thead>
+            <tbody>
+                <tr class="highlight-row">
+                    <td class="game-name">🦌 怪物猎人：旅人</td>
+                    <td><span class="tag tag-blue">iOS测试招募</span></td>
+                    <td>04/02 - 04/21</td>
+                    <td>动作 / 腾讯×卡普空</td>
+                    <td>TapTap/iOS双端，招募持续</td>
+                    <td><a class="link" href="https://www.taptap.cn" target="_blank">TapTap</a></td>
+                </tr>
+                <tr>
+                    <td class="game-name">🌲 雪松</td>
+                    <td><span class="tag tag-gray">仅安卓</span></td>
+                    <td>04/09 - 04/20</td>
+                    <td>角色扮演</td>
+                    <td>iOS暂不参与</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td class="game-name">🔥 斗兽战场</td>
+                    <td><span class="tag tag-red">首测</span></td>
+                    <td>04-13</td>
+                    <td>SLG/废土</td>
+                    <td>预计Android首测，iOS待定</td>
+                    <td>—</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 class="section-title">💡 如何查找TestFlight测试</h2>
+        <table class="game-table">
+            <thead>
+                <tr><th>方式</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>TapTap测试招募帖</td>
+                    <td>多数游戏在TapTap帖子中附TestFlight链接</td>
+                </tr>
+                <tr>
+                    <td>GitHub聚合站</td>
+                    <td><a class="link" href="https://github.com/fmz200/global-testflight-link" target="_blank">fmz200/global-testflight-link</a> 收录26000+款</td>
+                </tr>
+                <tr>
+                    <td>Twitter/X搜索</td>
+                    <td>搜索 "TestFlight" + 游戏名</td>
+                </tr>
+                <tr>
+                    <td>Discord游戏社区</td>
+                    <td>部分独立游戏通过Discord分享TF链接</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ============ 微信小游戏 ============ -->
+    <div class="channel-section" id="minigame">
+        <div class="summary-box">
+            <h3>💬 微信小游戏 今日概况</h3>
+            <p>微信小游戏今日（4/13）以<strong style="color:#fff">买量投放测试</strong>形式运营。4月3日落地的新版IAP激励政策推动下，SLG、消除、放置三大品类买量活跃，日均买量消耗约<strong style="color:#fff">1.5亿元</strong>。新政核心：首发新游最高5000万流水不分成 + 叠加2000万激励金。</p>
+            <p style="margin-top:8px;">📎 政策详情：<a class="link" href="https://www.gameres.com/917186.html" target="_blank">GameRes报道</a></p>
+        </div>
+
+        <h2 class="section-title">📋 2026年IAP激励新政（4月3日落地）</h2>
+        <table class="game-table">
+            <thead>
+                <tr><th>激励项目</th><th>内容</th><th>条件</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="game-name">首发新游·第一阶段</td>
+                    <td>首1000万流水全额不分成</td>
+                    <td>微信小游戏首发</td>
+                </tr>
+                <tr>
+                    <td class="game-name">首发新游·第二阶段</td>
+                    <td>月流水超1000万部分，叠加4000万流水不分成</td>
+                    <td>累计最高5000万不分成</td>
+                </tr>
+                <tr>
+                    <td class="game-name">新游激励金</td>
+                    <td>最高叠加2000万元激励金</td>
+                    <td>优质首发新游</td>
+                </tr>
+                <tr>
+                    <td class="game-name">长线运营激励</td>
+                    <td>持续运营小游戏额外激励</td>
+                    <td>长期运营</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 class="section-title">📊 微信小游戏投放概况</h2>
+        <table class="game-table">
+            <thead>
+                <tr><th>品类</th><th>投放活跃度</th><th>代表产品</th><th>备注</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="game-name">SLG策略</td>
+                    <td><span class="tag tag-red">🔥 最高</span></td>
+                    <td>斗兽战场等</td>
+                    <td>废土/三国/末日题材最热</td>
+                </tr>
+                <tr>
+                    <td class="game-name">消除合成</td>
+                    <td><span class="tag tag-orange">🔥 高</span></td>
+                    <td>—</td>
+                    <td>微信小游戏传统强势品类</td>
+                </tr>
+                <tr>
+                    <td class="game-name">放置挂机</td>
+                    <td><span class="tag tag-blue">较高</span></td>
+                    <td>—</td>
+                    <td>IAP激励推动持续增长</td>
+                </tr>
+                <tr>
+                    <td class="game-name">休闲益智</td>
+                    <td><span class="tag tag-gray">一般</span></td>
+                    <td>成语接龙等</td>
+                    <td>广告变现为主</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 class="section-title">📌 特别说明</h2>
+        <table class="game-table">
+            <thead>
+                <tr><th>说明项</th><th>内容</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>投放监测平台</td>
+                    <td>DataEye、AppGrowing等提供微信小游戏买量数据，需付费订阅</td>
+                </tr>
+                <tr>
+                    <td>测试形式</td>
+                    <td>微信小游戏测试以"买量投放+自然量"混合为主，无需传统测试招募</td>
+                </tr>
+                <tr>
+                    <td>哔哔姬/豌豆荚</td>
+                    <td>豌豆荚已于2020年停服；无"哔哔测试"渠道信息</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ============ 头条/抖音 ============ -->
+    <div class="channel-section" id="Toutiao">
+        <div class="summary-box">
+            <h3>📢 今日头条/抖音 买量概况</h3>
+            <p>今日头条和抖音平台的手游买量测试以<strong style="color:#fff">信息流广告投放</strong>为主，无公开的统一测试列表。SLG（尤其是废土/末日/三国题材）、放置类、消除类是当前头条/抖音渠道买量最活跃的品类。与微信小游戏类似，主要通过广告投放数据进行测试效果评估。</p>
+            <p style="margin-top:8px;">📎 数据来源：DataEye、AppGrowing（付费数据平台）</p>
+        </div>
+
+        <h2 class="section-title">📊 头条/抖音买量热门品类</h2>
+        <table class="game-table">
+            <thead>
+                <tr><th>品类</th><th>投放热度</th><th>代表题材</th><th>今日动态</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="game-name">SLG策略</td>
+                    <td><span class="tag tag-red">🔥🔥🔥 最高</span></td>
+                    <td>废土末日/三国/现代战争</td>
+                    <td>斗兽战场等新游开始投放</td>
+                </tr>
+                <tr>
+                    <td class="game-name">放置/挂机</td>
+                    <td><span class="tag tag-orange">🔥🔥 高</span></td>
+                    <td>修仙/三国/西游</td>
+                    <td>持续稳定投放</td>
+                </tr>
+                <tr>
+                    <td class="game-name">消除/休闲</td>
+                    <td><span class="tag tag-blue">🔥 中高</span></td>
+                    <td>卡通/国风</td>
+                    <td>稳定投放</td>
+                </tr>
+                <tr>
+                    <td class="game-name">RPG/角色扮演</td>
+                    <td><span class="tag tag-purple">中等</span></td>
+                    <td>仙侠/二次元</td>
+                    <td>特定IP产品</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 class="section-title">📌 投放数据说明</h2>
+        <table class="game-table">
+            <thead>
+                <tr><th>平台</th><th>数据类型</th><th>获取方式</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>DataEye</td>
+                    <td>小游戏/手游买量日报</td>
+                    <td>付费订阅</td>
+                </tr>
+                <tr>
+                    <td>AppGrowing</td>
+                    <td>广告创意追踪</td>
+                    <td>付费订阅</td>
+                </tr>
+                <tr>
+                    <td>巨量算数</td>
+                    <td>抖音游戏热度榜单</td>
+                    <td><a class="link" href="https://trendinsight.oceanengine.com/arithmetic-index/" target="_blank">免费访问</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ============ 其他渠道 ============ -->
+    <div class="channel-section" id="others">
+        <div class="summary-box">
+            <h3>📌 其他渠道 今日概况</h3>
+            <p>汇总其他渠道平台的测试信息，包括：MuMu模拟器游戏中心、17173测试表、掌游网、游侠网测试表、9k9k等。</p>
+        </div>
+
+        <h2 class="section-title">📋 17173新游测试表</h2>
+        <table class="game-table">
+            <thead>
+                <tr><th>日期</th><th>状态</th><th>备注</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>04-13</td>
+                    <td><span class="tag tag-gray">暂无游戏开测</span></td>
+                    <td>17173今日显示"暂无游戏开测"</td>
+                </tr>
+                <tr>
+                    <td>04-14</td>
+                    <td><span class="tag tag-blue">测试</span></td>
+                    <td>《仙侠世界》资料片（端游）</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 class="section-title">📋 掌游网/游侠网/9k9k 测试表</h2>
+        <table class="game-table">
+            <thead>
+                <tr><th>日期</th><th>游戏名称</th><th>测试类型</th><th>来源</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>04-13</td>
+                    <td class="game-name">斗兽战场</td>
+                    <td><span class="tag tag-red">首测·删档</span></td>
+                    <td>掌游网/游侠网/9k9k同步</td>
+                </tr>
+                <tr>
+                    <td>04-13</td>
+                    <td class="game-name">古今2-风起蓬莱</td>
+                    <td><span class="tag tag-gray">预下载</span></td>
+                    <td>明日公测，今日预下载</td>
+                </tr>
+                <tr>
+                    <td>04-29</td>
+                    <td class="game-name">七界梦谭</td>
+                    <td><span class="tag tag-blue">山鬼吟测试</span></td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td>04-23</td>
+                    <td class="game-name">异环</td>
+                    <td><span class="tag tag-green">公测</span></td>
+                    <td>完美世界Hotta</td>
+                </tr>
+                <tr>
+                    <td>04-21</td>
+                    <td class="game-name">星布谷地</td>
+                    <td><span class="tag tag-purple">星旅测试</span></td>
+                    <td>米哈游新作</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 class="section-title">📋 渠道说明</h2>
+        <table class="game-table">
+            <thead>
+                <tr><th>渠道</th><th>今日测试</th><th>备注</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>MuMu模拟器游戏中心</td>
+                    <td><span class="tag tag-gray">同步</span></td>
+                    <td>《斗兽战场》同步，4/13 10:00</td>
+                </tr>
+                <tr>
+                    <td>豌豆荚</td>
+                    <td><span class="tag tag-gray">停服</span></td>
+                    <td>已于2020年停止服务</td>
+                </tr>
+                <tr>
+                    <td>应用宝</td>
+                    <td><span class="tag tag-gray">同步</span></td>
+                    <td>《斗兽战场》同步上架</td>
+                </tr>
+                <tr>
+                    <td>百度手机助手</td>
+                    <td><span class="tag tag-gray">同步</span></td>
+                    <td>同步各渠道测试</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>数据来源：TapTap游戏日历 · 好游快爆 · 九游 · 4399 · B站游戏 · 17173测试表 · GameRes · 掌游网 · 9k9k · 巨量算数</p>
+        <p>统计时间：<span>2026年4月13日</span> | 由 WorkBuddy 自动化收集整理</p>
+    </div>
+
+</div>
+
+<script>
+function showTab(tab) {
+    // Hide all sections
+    document.querySelectorAll('.channel-section').forEach(function(s) {
+        s.classList.remove('active');
+    });
+    // Deactivate all tabs
+    document.querySelectorAll('.channel-tab').forEach(function(t) {
+        t.classList.remove('active');
+    });
+    // Show selected
+    document.getElementById(tab).classList.add('active');
+    // Activate clicked tab
+    event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
